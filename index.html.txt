@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { background: #111; color: white; text-align: center; font-family: sans-serif; padding-top: 50px; }
+        .btn { background: #0088cc; border: none; padding: 15px 30px; color: white; border-radius: 10px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <h2>🎵 Your Music is Loading...</h2>
+    <audio id="player" src="https://www.dropbox.com/scl/fi/i5fawm2c2tvtgvsh59y89/Cinta_Satu_Malam_Melinda-_Original_House_Musik_POPFM_Solo_Novem.mp3?rlkey=6cxu7quro6k41lp9xaripezla&st=p408r1g4&dl=1" preload="auto"></audio>
+    <button id="playBtn" class="btn">Click to Start Audio</button>
+
+    <script>
+        const audio = document.getElementById('player');
+        const btn = document.getElementById('playBtn');
+        
+        // Telegram Mini App setup
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+
+        // Autoplay Attempt
+        window.onload = () => {
+            audio.play().catch(() => {
+                // If blocked, the user must tap the button
+                btn.style.display = "block";
+            });
+        };
+
+        btn.onclick = () => {
+            audio.play();
+            btn.innerText = "Playing!";
+        };
+    </script>
+</body>
+</html>
